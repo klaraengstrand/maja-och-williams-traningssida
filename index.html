@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bandträning</title>
+<meta name="claude:search" content="En mobilanpassad träningsapp på svenska för hemmaträning med gummiband, handtag, ankelremmar, dörrankare och miniband. Man väljer hur mycket tid man har, får dagens pass och tränar med en stor timer, ensam eller två och två. Färgstark design i bandens gult, grönt, rött, blått och svart, med veckomål, svit och historik. Liknar en intervalltimer eller en träningsdagbok.">
+<meta name="theme-color" content="#FFD000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bandträning">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" aria-live="polite"><p class="loading">Laddar…</p></main>
+<div id="dock"></div>
+<div id="sheet" class="sheet" hidden></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
