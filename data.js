@@ -39,6 +39,12 @@
    ========================================================================== */
 
 window.TRAINING = {
+  // Välkomstsidan första gången: namnen är ifyllda i förväg och hälsningen visas överst.
+  welcome: {
+    names: ['Maja', 'William'],
+    from: 'Klara',
+    text: 'Nu har ni ett eget gym hemma i Jönköping, och Mumrik och Jack får gratis plats på läktaren. Lycka till, ni kommer fixa det här! 💪'
+  },
   photos: [
     'bilder/bild-01.webp',
     'bilder/bild-02.webp',

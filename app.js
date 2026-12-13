@@ -145,13 +145,15 @@ function renderDock(cur) {
 /* ---------------- vyer ---------------- */
 function viewOnboard() {
   dock.innerHTML = '';
+  const W = D.welcome || {}, wn = W.names || [];
   app.innerHTML = `<div class="onboard">${onboardDeco}
   <div class="wrap" style="position:relative">
-    <h1 style="max-width:9ch;margin-top:120px">Hej! Vilka ska träna?</h1>
-    <p style="margin-top:14px;font-size:18px;max-width:32ch">Skriv era namn, så hejar sidan på er. Allt sparas bara i den här telefonen.</p>
+    ${W.text ? `<div class="hello"><b>Från ${esc(W.from || '')}:</b> ${esc(W.text)}</div>` : ''}
+    <h1 style="max-width:12ch;margin-top:22px">${wn[0] ? `Hej ${esc(wn.join(' och '))}!` : 'Hej! Vilka ska träna?'}</h1>
+    <p style="margin-top:14px;font-size:18px;max-width:32ch">${wn[0] ? 'Stämmer namnen? Tryck på Kom igång.' : 'Skriv era namn, så hejar sidan på er.'} Allt sparas bara i den här telefonen.</p>
     <form id="nf">
-      <label class="field"><span>Ditt namn</span><input id="n1" autocomplete="given-name" required maxlength="20"></label>
-      <label class="field"><span>Den andras namn (kan lämnas tomt)</span><input id="n2" maxlength="20"></label>
+      <label class="field"><span>Ditt namn</span><input id="n1" autocomplete="given-name" required maxlength="20" value="${esc(wn[0] || '')}"></label>
+      <label class="field"><span>Den andras namn (kan lämnas tomt)</span><input id="n2" maxlength="20" value="${esc(wn[1] || '')}"></label>
       <button class="btn" type="submit">Kom igång</button>
     </form>
   </div></div>`;
