@@ -55,7 +55,18 @@ const ic = {
   pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>'
 };
-const arcs = `<svg class="arcs" viewBox="0 0 360 380" aria-hidden="true">${['#E5322B', '#1B1B1B', '#2050D8', '#14A38B', '#ffffff'].map((c, i) => { const r = 160 - i * 26; return `<path d="M${180 - r} 380 V${200} a${r} ${r} 0 0 1 ${2 * r} 0 V380" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="round"/>`; }).join('')}</svg>`;
+const ico = {
+  dumbbell: '<g fill="currentColor"><rect x="4" y="18" width="8" height="28" rx="3"/><rect x="13" y="23" width="6" height="18" rx="2"/><rect x="18" y="29" width="28" height="6" rx="2"/><rect x="45" y="23" width="6" height="18" rx="2"/><rect x="52" y="18" width="8" height="28" rx="3"/></g>',
+  kettle: '<g fill="currentColor"><path d="M18 30V20a14 14 0 0 1 28 0v10h-7v-10a7 7 0 0 0-14 0v10z"/><path d="M12 30h40c2 0 4 2 4 6 0 13-10 22-24 22S8 49 8 36c0-4 2-6 4-6z"/></g>',
+  watch: '<g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="32" cy="36" r="20"/><path d="M32 36V24M26 8h12M48 18l4-4"/></g>',
+  bolt: '<path fill="currentColor" d="M36 4 12 36h16l-4 24 26-34H34z"/>',
+  heart: '<path fill="currentColor" d="M32 56S8 41 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 32-24 32z"/>',
+  shoe: '<path fill="currentColor" d="M6 40c0-10 4-22 8-22 3 0 4 6 10 6s8-4 11-4c2 8 10 12 18 14 5 1 7 4 7 8v4H6z"/>'
+};
+const deco = (items) => `<div class="deco" aria-hidden="true">${items.map(([k, x, y, s, r, c]) => `<svg viewBox="0 0 64 64" style="left:${x}%;top:${y}%;width:${s}px;transform:rotate(${r}deg);color:${c}">${ico[k]}</svg>`).join('')}</div>`;
+const heroDeco = deco([['dumbbell', 68, 5, 78, -20, '#FFC72C'], ['kettle', 80, 20, 46, 10, '#FF6F59'], ['bolt', 56, 4, 34, 10, '#7FC4F5'], ['heart', 90, 4, 30, 14, '#FF6F59']]);
+const onboardDeco = deco([['dumbbell', 64, 4, 80, -20, '#FFC72C'], ['heart', 89, 3, 30, 14, '#FF6F59'], ['kettle', 44, 6, 46, -10, '#FF6F59'], ['watch', 84, 10, 44, 8, '#ffffff'], ['bolt', 8, 4, 38, 12, '#7FC4F5']]);
+const headDeco = deco([['shoe', 66, 10, 70, -12, '#FFC72C'], ['dumbbell', 80, 52, 64, 24, '#7FC4F5'], ['heart', 88, 6, 34, 10, '#FF6F59']]);
 
 /* ---------------- statistik ---------------- */
 function stats() {
@@ -134,7 +145,7 @@ function renderDock(cur) {
 /* ---------------- vyer ---------------- */
 function viewOnboard() {
   dock.innerHTML = '';
-  app.innerHTML = `<div class="onboard">${arcs.replace('class="arcs"', 'class="arcs" style="position:absolute;right:-70px;top:-40px;width:min(75vw,380px)"')}
+  app.innerHTML = `<div class="onboard">${onboardDeco}
   <div class="wrap" style="position:relative">
     <h1 style="max-width:9ch;margin-top:120px">Hej! Vilka ska träna?</h1>
     <p style="margin-top:14px;font-size:18px;max-width:32ch">Skriv era namn, så hejar sidan på er. Allt sparas bara i den här telefonen.</p>
@@ -170,7 +181,7 @@ function viewHome() {
   const greet = st.n === 0 ? 'Första passet väntar' : ['Dags att röra på er?', 'Redo för ett pass?', 'Ett pass gör dagen bättre'][day % 3];
   app.innerHTML = `
   <div class="top"><b>Hej ${namesTxt()}!</b><a class="iconbtn" href="#installningar" aria-label="Inställningar">${ic.gear}</a></div>
-  <div class="hero">${arcs}<div class="wrap">
+  <div class="hero">${heroDeco}<div class="wrap">
     <h1>${greet}</h1>
     <p class="lbl" id="tl">Hur mycket tid har ni?</p>
     <div class="chips" role="group" aria-labelledby="tl">${[10, 20, 30, 45].map(m => `<button class="chip" data-min="${m}" aria-pressed="${S.mins === m}">${m} min</button>`).join('')}</div>
@@ -211,6 +222,7 @@ function gatherList(w, who) {
   if (who === 'both' && ids.some(x => x.kind === 'mini')) { minis.add('light'); minis.add('heavy'); }
   if (minis.size) out.push('Miniband: ' + [...minis].sort().reverse().join(' och '));
   if (ids.some(x => /vägg/.test(x.equip))) out.push('En fri bit vägg');
+  if (ids.some(x => x.floor)) out.push('Matta eller mjukt underlag');
   out.push('Golvyta, ungefär 2 × 2 meter');
   out.push('Vatten');
   return out;
@@ -226,9 +238,9 @@ function viewWorkout(w) {
     return `<li><button data-ex="${id}">${lead}<span class="t"><b>${esc(x.name)}</b><span>${sub}${alt}</span></span>›</button></li>`; };
   const tot = E.totalSec(w);
   app.innerHTML = `
-  <div class="dhead" style="background:${D.focus[w.focus].color};color:${w.focus === 'hel' ? '#111' : '#fff'}"><div class="wrap">
+  <div class="dhead">${headDeco}<div class="wrap">
     <a class="iconbtn" href="#pass" aria-label="Tillbaka" style="background:rgb(255 255 255/.25)">${ic.back}</a>
-    <p style="font-weight:800">${D.focus[w.focus].name}</p>
+    <p class="ftag">${focusTag(w.focus)}</p>
     <h1>${esc(w.name)}</h1>
     <div class="big">${Math.round(tot / 60)} min</div>
     <p>${esc(w.intro)}</p>
@@ -426,7 +438,10 @@ function runPlayer(w, who) {
   function advance(dir, auto) {
     if (dir > 0) {
       if (i >= segs.length - 1) return finish(true);
+      const from = segs[i], to = segs[i + 1];
+      const blk = s => s.type === 'warm' ? 'w' : s.type === 'cool' ? 'c' : 'p' + s.part;
       enter(i + 1, auto ? endAt : 0);
+      if (blk(from) !== blk(to) && from.type !== 'cool') celebrate(from.type === 'warm' ? 'Uppvärmningen klar!' : w.parts.length > 1 ? `Del ${from.part + 1} klar!` : 'Huvuddelen klar!');
     } else {
       const s = segs[i], spent = s.dur - (paused ? left : endAt - Date.now()) / 1000;
       if (spent > 3 || i === 0) { doneSecs[i] = 0; enter(i); } else { doneSecs[i] = 0; doneSecs[i - 1] = 0; enter(i - 1); }
@@ -435,7 +450,7 @@ function runPlayer(w, who) {
   }
   function pause() { if (paused) return; left = Math.max(0, endAt - Date.now()); paused = true; render(); }
   function resume() { if (!paused) return; paused = false; endAt = Date.now() + left; audioInit(); render(); }
-  function stop() { clearInterval(tick); wakeOff(); player = null; document.body.classList.remove('playing'); app.removeEventListener('click', onClick); }
+  function stop() { hideCele(); clearInterval(tick); wakeOff(); player = null; document.body.classList.remove('playing'); app.removeEventListener('click', onClick); }
   function finish(full) {
     const secs = Math.round(doneSecs.reduce((a, b) => a + b, 0));
     stop();
@@ -466,6 +481,26 @@ function runPlayer(w, who) {
   history.replaceState(null, '', '#kor');
   enter(0);
   tick = setInterval(update, 200);
+}
+
+/* ---------------- bilder & firande ---------------- */
+let photoBag = [];
+function nextPhoto() {
+  const all = D.photos || []; if (!all.length) return null;
+  if (!photoBag.length) photoBag = all.slice().sort(() => Math.random() - 0.5);
+  return photoBag.pop();
+}
+let celeTimer = 0;
+function hideCele() { clearTimeout(celeTimer); document.querySelectorAll('.cele').forEach(e => e.remove()); }
+function celebrate(label) {
+  hideCele();
+  const src = nextPhoto();
+  const d = document.createElement('div'); d.className = 'cele'; d.setAttribute('role', 'status');
+  d.innerHTML = `<div class="cin">${src ? `<img src="${esc(src)}" alt="">` : ''}<p>${esc(label)}</p><span>${pick(['Snyggt!', 'Heja!', 'Grymt jobbat!', 'Starkt!', 'Bra kämpat!'])}</span></div>`;
+  d.addEventListener('click', hideCele);
+  document.body.appendChild(d);
+  beep(784, 0.12); beep(1047, 0.25, 0.14);
+  celeTimer = setTimeout(hideCele, 4000);
 }
 
 /* ---------------- klart ---------------- */
@@ -509,7 +544,9 @@ function showDone(w, who, secs, full) {
   history.replaceState(null, '', '#klart');
   document.body.classList.remove('playing');
   renderDock('hem');
+  const pic = nextPhoto();
   app.innerHTML = `<div class="done"><div class="wrap">
+    ${pic ? `<img class="donepic" src="${esc(pic)}" alt="">` : ''}
     <p style="font-weight:800">${full ? 'Pass klart!' : 'Sparat!'}</p>
     <div class="big">${cheer}, ${ns}!</div>
     <p style="margin-top:12px;font-size:18px">${left > 0 ? `${left} pass kvar till veckomålet.` : left === 0 ? 'Veckomålet är klart!' : 'Bonuspass den här veckan!'}</p>

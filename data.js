@@ -22,6 +22,7 @@
      yt       Sökord för knappen "Se video" (öppnar en YouTube-sökning)
      sides    true = byt sida halvvägs
      alt      (bara 'rep') övning som den andra kör i tillsammansläget
+     floor    true = görs på golvet (då kommer "Matta eller mjukt underlag" med i plocklistan)
 
    PASS
      id, name, focus ('hel','over','ben','bal'), min (utlovad längd),
@@ -32,9 +33,33 @@
    Mellan varven läggs roundRest till på vilan.
    Längd = uppvärmning + varv × övningar × (arbete + vila)
            + (varv − 1) × roundRest + nedvarvning
+   BILDER (photos)
+     Bilder som dyker upp när ett block är klart och i slutet av passet.
+     Lägg nya bilder i mappen bilder/ och lägg till dem i listan.
    ========================================================================== */
 
 window.TRAINING = {
+  photos: [
+    'bilder/bild-01.webp',
+    'bilder/bild-02.webp',
+    'bilder/bild-03.webp',
+    'bilder/bild-04.webp',
+    'bilder/bild-05.webp',
+    'bilder/bild-06.webp',
+    'bilder/bild-07.webp',
+    'bilder/bild-08.webp',
+    'bilder/bild-09.webp',
+    'bilder/bild-10.webp',
+    'bilder/bild-11.webp',
+    'bilder/bild-12.webp',
+    'bilder/bild-13.webp',
+    'bilder/bild-14.webp',
+    'bilder/bild-15.webp',
+    'bilder/bild-16.webp',
+    'bilder/bild-17.webp',
+    'bilder/bild-18.webp'
+  ],
+
   bands: [
     { name: 'Gul',  hex: '#FFD000' },
     { name: 'Grön', hex: '#14A38B' },
@@ -88,7 +113,7 @@ window.TRAINING = {
       yt: 'bodyweight squat beginner form'
     },
     kattko: {
-      name: 'Katt och ko', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Katt och ko', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Stå på alla fyra, händer under axlar och knän under höfter.',
       steps: ['Runda ryggen uppåt som en katt.', 'Sänk magen och lyft blicken.', 'Följ andningen, lugnt.'],
       miss: 'Att stressa. Rörelsen ska vara mjuk.',
@@ -114,7 +139,7 @@ window.TRAINING = {
 
     /* ---------- NEDVARVNING (stretch) ---------- */
     barnets: {
-      name: 'Barnets position', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Barnets position', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Sitt på knä med stortårna ihop.',
       steps: ['Fäll fram överkroppen.', 'Sträck armarna framåt längs golvet.', 'Andas lugnt ner i magen.'],
       miss: 'Att hålla andan. Andas långsamt.',
@@ -122,7 +147,7 @@ window.TRAINING = {
       yt: 'child pose stretch'
     },
     hoftbojare: {
-      name: 'Höftböjarstretch', kind: 'kropp', equip: 'Ingen utrustning', sides: true,
+      name: 'Höftböjarstretch', kind: 'kropp', floor: true, equip: 'Ingen utrustning', sides: true,
       setup: 'Stå på ena knät med andra foten framför dig.',
       steps: ['Spänn rumpan på knäbenet.', 'Skjut höften framåt tills det drar framtill.', 'Andas lugnt. Byt sida halvvägs.'],
       miss: 'Att svanka. Tippa bäckenet bakåt.',
@@ -130,7 +155,7 @@ window.TRAINING = {
       yt: 'kneeling hip flexor stretch'
     },
     baksida: {
-      name: 'Baksida lår-stretch', kind: 'kropp', equip: 'Ingen utrustning', sides: true,
+      name: 'Baksida lår-stretch', kind: 'kropp', floor: true, equip: 'Ingen utrustning', sides: true,
       setup: 'Sitt på golvet med ena benet rakt fram och det andra böjt.',
       steps: ['Sitt med rak rygg.', 'Fäll fram från höften mot det raka benet.', 'Håll still. Byt sida halvvägs.'],
       miss: 'Att runda ryggen för att nå längre.',
@@ -146,7 +171,7 @@ window.TRAINING = {
       yt: 'doorway chest stretch'
     },
     figur4: {
-      name: 'Sätesstretch (fyran)', kind: 'kropp', equip: 'Ingen utrustning', sides: true,
+      name: 'Sätesstretch (fyran)', kind: 'kropp', floor: true, equip: 'Ingen utrustning', sides: true,
       setup: 'Ligg på rygg med böjda ben.',
       steps: ['Lägg ena foten på andra knät.', 'Dra försiktigt benen mot bröstet.', 'Slappna av. Byt sida halvvägs.'],
       miss: 'Att lyfta huvudet. Låt det vila.',
@@ -170,7 +195,7 @@ window.TRAINING = {
       yt: 'overhead triceps stretch'
     },
     kobra: {
-      name: 'Kobran', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Kobran', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Ligg på mage med händerna under axlarna.',
       steps: ['Tryck upp överkroppen sakta.', 'Låt höften ligga kvar i golvet.', 'Andas ut och sjunk ner lite.'],
       miss: 'Att trycka upp så högt att det gör ont i ländryggen.',
@@ -207,7 +232,7 @@ window.TRAINING = {
       yt: 'resistance band standing row door anchor'
     },
     latsdrag: {
-      name: 'Latsdrag', kind: 'rep', band: 1, anchor: 'hög', alt: 'superman',
+      name: 'Latsdrag', kind: 'rep', floor: true, band: 1, anchor: 'hög', alt: 'superman',
       equip: 'Dörrankare, 2 handtag',
       setup: 'Dörrankare högst upp. Stå på knä en bit från dörren, ansiktet mot den.',
       steps: ['Sträck armarna snett uppåt.', 'Dra armbågarna ner mot sidorna.', 'Släpp upp långsamt.'],
@@ -342,7 +367,7 @@ window.TRAINING = {
       yt: 'resistance band low to high woodchop'
     },
     bandcrunch: {
-      name: 'Knästående crunch', kind: 'rep', band: 1, anchor: 'hög', alt: 'deadbug',
+      name: 'Knästående crunch', kind: 'rep', floor: true, band: 1, anchor: 'hög', alt: 'deadbug',
       equip: 'Dörrankare, 2 handtag',
       setup: 'Dörrankare högst upp. Stå på knä med ansiktet mot dörren, handtagen vid ansiktet.',
       steps: ['Spänn magen.', 'Rulla ner överkroppen mot golvet.', 'Rulla upp långsamt.'],
@@ -353,7 +378,7 @@ window.TRAINING = {
 
     /* ---------- MINIBAND ---------- */
     hoftlyft: {
-      name: 'Höftlyft med miniband', kind: 'mini', mini: 'heavy',
+      name: 'Höftlyft med miniband', kind: 'mini', floor: true, mini: 'heavy',
       equip: 'Miniband heavy',
       setup: 'Ligg på rygg med minibandet strax ovanför knäna, fötterna i golvet.',
       steps: ['Tryck knäna lätt utåt mot bandet.', 'Lyft höften genom att trycka ner hälarna.', 'Kläm rumpan i toppen och sänk långsamt.'],
@@ -380,7 +405,7 @@ window.TRAINING = {
       yt: 'mini band monster walk'
     },
     musslan: {
-      name: 'Musslan', kind: 'mini', mini: 'light', sides: true,
+      name: 'Musslan', kind: 'mini', floor: true, mini: 'light', sides: true,
       equip: 'Miniband light',
       setup: 'Ligg på sidan med böjda ben, bandet ovanför knäna.',
       steps: ['Håll fötterna ihop.', 'Öppna övre knät uppåt.', 'Sänk långsamt. Byt sida halvvägs.'],
@@ -398,7 +423,7 @@ window.TRAINING = {
       yt: 'mini band squat'
     },
     donkey: {
-      name: 'Fyrfota kickback', kind: 'mini', mini: 'light', sides: true,
+      name: 'Fyrfota kickback', kind: 'mini', floor: true, mini: 'light', sides: true,
       equip: 'Miniband light',
       setup: 'Stå på alla fyra med bandet runt låren ovanför knäna.',
       steps: ['Håll knät böjt.', 'Lyft ena foten mot taket med rumpan.', 'Sänk långsamt. Byt ben halvvägs.'],
@@ -427,7 +452,7 @@ window.TRAINING = {
 
     /* ---------- KROPPSVIKT ---------- */
     planka: {
-      name: 'Planka', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Planka', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Underarmarna i golvet, armbågarna under axlarna.',
       steps: ['Sträck ut benen bakåt.', 'Spänn magen och rumpan.', 'Andas lugnt.'],
       miss: 'Att höften sjunker eller åker upp högt.',
@@ -435,7 +460,7 @@ window.TRAINING = {
       yt: 'plank beginner form'
     },
     sidoplanka: {
-      name: 'Sidoplanka', kind: 'kropp', equip: 'Ingen utrustning', sides: true,
+      name: 'Sidoplanka', kind: 'kropp', floor: true, equip: 'Ingen utrustning', sides: true,
       setup: 'Ligg på sidan med armbågen under axeln.',
       steps: ['Lyft höften från golvet.', 'Håll kroppen rak.', 'Andas lugnt. Byt sida halvvägs.'],
       miss: 'Att höften sjunker.',
@@ -443,7 +468,7 @@ window.TRAINING = {
       yt: 'side plank beginner'
     },
     deadbug: {
-      name: 'Dead bug', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Dead bug', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Ligg på rygg med armarna mot taket och benen i 90 grader.',
       steps: ['Pressa ländryggen mot golvet.', 'Sänk motsatt arm och ben långsamt.', 'Tillbaka och byt sida.'],
       miss: 'Att ländryggen släpper från golvet.',
@@ -451,7 +476,7 @@ window.TRAINING = {
       yt: 'dead bug exercise beginner'
     },
     birddog: {
-      name: 'Bird dog', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Bird dog', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Stå på alla fyra.',
       steps: ['Sträck ut motsatt arm och ben.', 'Håll höften stilla.', 'Tillbaka och byt sida.'],
       miss: 'Att vrida höften när benet lyfts.',
@@ -459,7 +484,7 @@ window.TRAINING = {
       yt: 'bird dog exercise'
     },
     armhavning: {
-      name: 'Armhävning på knä', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Armhävning på knä', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Händerna lite bredare än axlarna, knäna i golvet.',
       steps: ['Spänn magen så kroppen är rak.', 'Sänk bröstet mot golvet.', 'Tryck upp.'],
       miss: 'Att höften hänger.',
@@ -467,7 +492,7 @@ window.TRAINING = {
       yt: 'knee push up beginner'
     },
     smalarmhavning: {
-      name: 'Smal armhävning', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Smal armhävning', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Händerna under axlarna, knäna i golvet.',
       steps: ['Armbågarna längs kroppen.', 'Sänk dig långsamt.', 'Tryck upp.'],
       miss: 'Att armbågarna går ut åt sidorna.',
@@ -491,7 +516,7 @@ window.TRAINING = {
       yt: 'bodyweight good morning'
     },
     superman: {
-      name: 'Superman', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Superman', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Ligg på mage med armarna framåt.',
       steps: ['Lyft armar och ben lite från golvet.', 'Håll blicken mot golvet.', 'Sänk långsamt.'],
       miss: 'Att lyfta huvudet bakåt.',
@@ -499,7 +524,7 @@ window.TRAINING = {
       yt: 'superman exercise'
     },
     rysktwist: {
-      name: 'Rysk twist', kind: 'kropp', equip: 'Ingen utrustning',
+      name: 'Rysk twist', kind: 'kropp', floor: true, equip: 'Ingen utrustning',
       setup: 'Sitt med böjda ben och luta dig lite bakåt.',
       steps: ['Spänn magen.', 'Vrid överkroppen åt ena sidan.', 'Vrid åt andra sidan.'],
       miss: 'Att runda ryggen.',
